@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DOMINIFY UI Kit — Design System</title>
+<style>
+  :root{
+    --bg:#fbfbfa;
+    --bg-soft:#f3f3f1;
+    --surface:#ffffff;
+    --ink:#0a0a0a;
+    --ink-2:#4a4a46;
+    --ink-3:#8a8a85;
+    --line:#e8e8e4;
+    --line-2:#deded9;
+    --accent:#0a0a0a;
+    --radius:16px;
+    --radius-sm:12px;
+    --shadow-sm:0 1px 2px rgba(10,10,10,.04), 0 1px 3px rgba(10,10,10,.05);
+    --shadow:0 4px 14px rgba(10,10,10,.06), 0 1px 3px rgba(10,10,10,.06);
+    --shadow-lg:0 24px 60px -20px rgba(10,10,10,.25);
+    --ease:cubic-bezier(.16,1,.3,1);
+    --nav-h:64px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:#0a0a0a;color:#fff}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:#d8d8d2;border-radius:20px;border:3px solid var(--bg)}
+  ::-webkit-scrollbar-thumb:hover{background:#bbb}
+  ::-webkit-scrollbar-track{background:transparent}
+
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .hide-scroll{scrollbar-width:none}
+  .hide-scroll::-webkit-scrollbar{display:none}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;inset:0 0 auto 0;z-index:900;height:var(--nav-h);
+    display:flex;align-items:center;
+    background:rgba(251,251,250,.72);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    backdrop-filter:blur(18px) saturate(160%);
+    border-bottom:1px solid rgba(0,0,0,.06);
+    transition:box-shadow .4s var(--ease), background .4s;
+  }
+  .nav.scrolled{box-shadow:0 6px 30px -12px rgba(10,10,10,.12)}
+  .nav-inner{width:100%;max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:20px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:-.02em;font-size:17px}
+  .brand .logo{width:30px;height:30px;border-radius:9px;background:#0a0a0a;position:relative;overflow:hidden}
+  .brand .logo::after{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,#fff,transparent 30%,#fff 40%,transparent 60%,#fff);opacity:.5;mix-blend-mode:overlay;animation:spin 6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .nav-links{display:flex;gap:4px;margin-left:auto;align-items:center}
+  .nav-links a{font-size:14px;color:var(--ink-2);padding:8px 13px;border-radius:10px;transition:.25s var(--ease);font-weight:500}
+  .nav-links a:hover{color:var(--ink);background:var(--bg-soft)}
+  .nav-links a.on{color:#fff;background:var(--ink)}
+  .btn-nav{font-size:14px;font-weight:600;padding:9px 16px;border-radius:11px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;transition:transform .3s var(--ease),box-shadow .3s}
+  .btn-nav:hover{transform:translateY(-1px);box-shadow:0 8px 20px -6px rgba(0,0,0,.5)}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 60px}
+  .hero .bg-canvas{position:absolute;inset:0;z-index:0}
+  .hero-inner{position:relative;z-index:2;max-width:820px}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);padding:8px 15px;border-radius:100px;box-shadow:var(--shadow-sm)}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#0a0a0a;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(10,10,10,.3)}70%{box-shadow:0 0 0 8px rgba(10,10,10,0)}100%{box-shadow:0 0 0 0 rgba(10,10,10,0)}}
+  .hero h1{font-size:clamp(42px,7vw,88px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:26px 0 24px}
+  .hero h1 .thin{font-weight:400;color:var(--ink-2)}
+  .hero p{font-size:clamp(17px,2.4vw,21px);color:var(--ink-2);max-width:620px}
+  .hero-cta{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
+
+  /* buttons */
+  .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:15px;padding:13px 22px;border-radius:13px;transition:transform .35s var(--ease),box-shadow .35s,background .3s,color .3s;overflow:hidden;white-space:nowrap}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--ink);color:#fff;box-shadow:0 8px 22px -8px rgba(0,0,0,.5)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -8px rgba(0,0,0,.55)}
+  .btn-primary .shine{position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s var(--ease)}
+  .btn-primary:hover .shine{left:130%}
+  .btn-outline{background:var(--surface);color:var(--ink);border:1px solid var(--line-2)}
+  .btn-outline:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .btn-ghost{color:var(--ink-2)}
+  .btn-ghost:hover{color:var(--ink);background:var(--bg-soft)}
+  .btn-round{border-radius:100px}
+  .btn-sm{padding:8px 14px;font-size:13px;border-radius:10px}
+  .btn-lg{padding:16px 26px;font-size:16px;border-radius:15px}
+  .btn-icon{width:44px;height:44px;padding:0;border-radius:12px}
+  .btn[disabled]{opacity:.5;pointer-events:none}
+
+  .btn-loader{display:inline-flex;gap:7px}
+  .btn-loader i{width:7px;height:7px;border-radius:50%;background:#fff;animation:bounce .9s infinite}
+  .btn-loader i:nth-child(2){animation-delay:.15s}
+  .btn-loader i:nth-child(3){animation-delay:.3s}
+  @keyframes bounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-5px);opacity:1}}
+
+  /* marquee */
+  .marquee{overflow:hidden;position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-soft);padding:16px 0}
+  .marquee-track{display:flex;gap:48px;width:max-content;animation:scroll 26s linear infinite}
+  .marquee span{font-size:14px;font-weight:600;color:var(--ink-2);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:48px}
+  .marquee span b{color:var(--ink);font-weight:800}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- LAYOUT ---------- */
+  .layout{display:flex;gap:40px;align-items:flex-start;padding:40px 0 100px}
+  .sidebar{position:sticky;top:calc(var(--nav-h) + 24px);width:230px;flex-shrink:0}
+  .sidebar ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+  .sidebar a{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:var(--ink-3);padding:9px 12px;border-radius:10px;transition:.25s var(--ease);border-left:2px solid transparent}
+  .sidebar a .num{font-size:11px;color:var(--ink-3);opacity:.6;width:20px}
+  .sidebar a:hover{color:var(--ink);background:var(--bg-soft)}
+  .sidebar a.on{color:var(--ink);background:var(--surface);border-left:2px solid var(--ink);box-shadow:var(--shadow-sm);font-weight:600}
+  .content{flex:1;min-width:0}
+  .section{scroll-margin-top:calc(var(--nav-h) + 20px);margin-bottom:70px}
+  .sec-head{margin-bottom:30px}
+  .sec-head .kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .sec-head .kicker::before{content:"";width:22px;height:2px;background:var(--ink)}
+  .sec-head h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;font-weight:800;line-height:1.1}
+  .sec-head p{color:var(--ink-2);margin-top:12px;max-width:600px;font-size:15.5px}
+
+  /* section tabs (component switcher) */
+  .tabrow{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 26px}
+  .tab{padding:9px 16px;border-radius:100px;font-size:13px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);background:var(--surface);transition:.25s var(--ease)}
+  .tab:hover{border-color:var(--ink-2);color:var(--ink)}
+  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* demo stage */
+  .stage{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-sm)}
+  .stage-bar{display:flex;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid var(--line)}
+  .stage-bar .dots{display:flex;gap:7px}
+  .stage-bar .dots i{width:11px;height:11px;border-radius:50%}
+  .stage-bar .dots i:nth-child(1){background:#f0b0a8}
+  .stage-bar .dots i:nth-child(2){background:#f5d9a0}
+  .stage-bar .dots i:nth-child(3){background:#b8d9b0}
+  .stage-bar .title{margin-left:8px;font-size:12px;color:var(--ink-3);font-weight:600;letter-spacing:.02em}
+  .stage-body{padding:34px}
+  .stage-body.tight{padding:26px}
+  .stage-variant{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+  .stage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .stage-col{display:flex;flex-direction:column;gap:16px}
+  .stage-label{font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;margin:8px 0 2px;width:100%}
+
+  /* ---------- COLOR SWATCHES ---------- */
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .swatch{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+  .swatch .color{height:84px;position:relative}
+  .swatch .color i{position:absolute;inset:0;display:block}
+  .swatch .meta{padding:12px;display:flex;justify-content:space-between;align-items:center}
+  .swatch .name{font-size:13px;font-weight:600}
+  .swatch .hex{font-size:11px;color:var(--ink-3);font-family:ui-monospace,Menlo,monospace}
+  .swatch:hover{transform:translateY(-3px);box-shadow:var(--shadow);transition:.3s var(--ease)}
+
+  /* ---------- CARDS ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .4s var(--ease),box-shadow .4s,border-color .4s}
+  .card-hover:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+  .card-icon{width:46px;height:46px;border-radius:12px;background:var(--bg-soft);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px}
+  .card h4{font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+  .card p{font-size:14px;color:var(--ink-2)}
+  .card-tilt{transform-style:preserve-3d;will-change:transform}
+  .card-tilt .card-inner{transform:translateZ(30px)}
+  .card-3d{position:relative;height:200px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;border-radius:var(--radius);overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+  .card-3d canvas{position:absolute;inset:0}
+  .card-3d h4{position:relative;z-index:2}
+  .card-3d p{position:relative;z-index:2;font-size:13px;color:var(--ink-2)}
+
+  /* ---------- BADGES / CHIPS ---------- */
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:100px}
+  .badge-ink{background:var(--ink);color:#fff}
+  .badge-soft{background:var(--bg-soft);color:var(--ink)}
+  .badge-line{border:1px solid var(--line-2);color:var(--ink-2)}
+  .badge-green{background:#e7f3ea;color:#1a7f37}
+  .badge-red{background:#fbe9e7;color:#c2410c}
+  .badge-amber{background:#faf0dc;color:#9a6700}
+  .badge .bdot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+  .chip{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:100px;font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--line);transition:.25s var(--ease)}
+  .chip:hover{border-color:var(--ink);transform:translateY(-1px)}
+  .chip .x{width:16px;height:16px;border-radius:50%;background:var(--bg-soft);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--ink-3);transition:.2s}
+  .chip .x:hover{background:var(--ink);color:#fff}
+  .chip.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* ---------- INPUTS ---------- */
+  .field{display:flex;flex-direction:column;gap:7px;width:100%;max-width:340px}
+  .field label{font-size:13px;font-weight:600;color:var(--ink-2)}
+  .input-wrap{position:relative}
+  .input-wrap .icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none;display:flex}
+  .input-wrap .icon.right{left:auto;right:14px}
+  input[type=text],input[type=email],input[type=password],input[type=search],input[type=number],select,textarea{
+    width:100%;font-family:inherit;font-size:15px;color:var(--ink);background:var(--surface);
+    border:1.5px solid var(--line-2);border-radius:13px;padding:13px 16px;outline:none;
+    transition:border-color .25s, box-shadow .3s var(--ease), background .25s;
+  }
+  .with-icon input,.with-icon select{padding-left:42px}
+  input::placeholder,textarea::placeholder{color:var(--ink-3)}
+  input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(10,10,10,.08)}
+  input:focus-visible{outline:none}
+  textarea{resize:vertical;min-height:110px}
+  .field .hint{font-size:12px;color:var(--ink-3)}
+  .field .error{font-size:12px;color:#c2410c;display:flex;align-items:center;gap:5px}
+  .input-err{border-color:#e0b4b4!important}
+  .input-err:focus{border-color:#c2410c;box-shadow:0 0 0 4px rgba(194,65,12,.1)}
+  .input-success{border-color:#4bae6b!important}
+
+  /* toggles & checkboxes */
+  .switch{position:relative;width:48px;height:28px;border-radius:100px;background:var(--line-2);cursor:pointer;transition:.3s var(--ease);flex-shrink:0}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:.3s var(--ease)}
+  .switch.on{background:var(--ink)}
+  .switch.on::after{left:23px}
+  .check,.radio{width:22px;height:22px;border:1.5px solid var(--line-2);border-radius:7px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.25s var(--ease);flex-shrink:0;color:#fff}
+  .radio{border-radius:50%}
+  .check.on{background:var(--ink);border-color:var(--ink)}
+  .radio.on{background:var(--ink);border-color:var(--ink)}
+  .check.on svg,.radio.on svg{opacity:1}
+  .check svg,.radio svg{opacity:0;transition:.2s;width:13px;height:13px}
+
+  /* slider */
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:100px;background:var(--line-2);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:transform .2s}
+  input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);cursor:pointer;border:none}
+
+  /* segmented */
+  .seg{display:inline-flex;background:var(--bg-soft);border-radius:12px;padding:4px;gap:2px;position:relative}
+  .seg button{position:relative;z-index:1;padding:9px 18px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink-2);transition:color .3s}
+  .seg button.on{color:#fff}
+  .seg .pill{position:absolute;top:4px;bottom:4px;background:var(--ink);border-radius:9px;transition:.35s var(--ease)}
+  .seg .pill.light{background:#fff;box-shadow:var(--shadow-sm)}
+
+  /* ---------- PROGRESS ---------- */
+  .progress{height:8px;border-radius:100px;background:var(--bg-soft);overflow:hidden}
+  .progress>div{height:100%;border-radius:100px;background:var(--ink);width:0;transition:width 1s var(--ease)}
+  .progress.striped>div{background-image:linear-gradient(45deg,rgba(255,255,255,.15) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.15) 50%,rgba(255,255,255,.15) 75%,transparent 75%);background-size:20px 20px;animation:stripe 1s linear infinite}
+  @keyframes stripe{to{background-position:20px 0}}
+  .ring{width:56px;height:56px;position:relative}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .track{stroke:var(--bg-soft)}
+  .ring .val{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:151;stroke-dashoffset:151;transition:stroke-dashoffset 1.2s var(--ease)}
+  .ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+
+  /* ---------- TABS ---------- */
+  .utabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+  .utab{padding:12px 16px;font-size:14px;font-weight:600;color:var(--ink-3);position:relative;transition:color .25s}
+  .utab:hover{color:var(--ink)}
+  .utab.on{color:var(--ink)}
+  .utab::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--ink);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .utab.on::after{transform:scaleX(1)}
+  .panel{display:none;padding:20px 2px;animation:fadeUp .4s var(--ease)}
+  .panel.on{display:block}
+
+  /* ---------- ACCORDION ---------- */
+  .accordion{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+  .acc-item{border-bottom:1px solid var(--line)}
+  .acc-item:last-child{border-bottom:none}
+  .acc-head{width:100%;display:flex;justify-content:space-between;align-items:center;padding:17px 20px;font-size:15px;font-weight:600;transition:background .25s}
+  .acc-head:hover{background:var(--bg-soft)}
+  .acc-head .arr{transition:transform .35s var(--ease);color:var(--ink-3);flex-shrink:0}
+  .acc-item.open .arr{transform:rotate(45deg)}
+  .acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+  .acc-item.open .acc-body{grid-template-rows:1fr}
+  .acc-body>div{overflow:hidden}
+  .acc-body p{padding:0 20px 18px;color:var(--ink-2);font-size:14px}
+
+  /* ---------- DROPDOWN ---------- */
+  .dropdown{position:relative;display:inline-block}
+  .menu{position:absolute;top:calc(100% + 8px);left:0;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);padding:6px;opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:.28s var(--ease);z-index:50}
+  .dropdown.open .menu{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+  .menu .mi{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:9px;font-size:14px;font-weight:500;color:var(--ink-2);transition:.18s;cursor:pointer}
+  .menu .mi:hover{background:var(--bg-soft);color:var(--ink)}
+  .menu .mi.danger:hover{background:#fbe9e7;color:#c2410c}
+  .menu .mi .mico{width:16px;color:var(--ink-3);display:flex}
+  .menu .sep{height:1px;background:var(--line);margin:6px 8px}
+  .menu .mi.mi-ink{color:#fff;background:var(--ink)}
+  .menu .mi.mi-ink:hover{color:#fff;background:var(--ink)}
+
+  /* ---------- TOOLTIP ---------- */
+  .tip-wrap{position:relative;display:inline-flex}
+  .tip{position:absolute;background:var(--ink);color:#fff;font-size:12px;font-weight:500;padding:7px 12px;border-radius:9px;white-space:nowrap;opacity:0;pointer-events:none;transition:.25s var(--ease);z-index:60;box-shadow:var(--shadow-lg)}
+  .tip::after{content:"";position:absolute;width:8px;height:8px;background:var(--ink);transform:rotate(45deg)}
+  .tip-wrap:hover .tip{opacity:1}
+  .tip-top{bottom:calc(100% + 10px);left:50%;transform:translate(-50%,4px)}
+  .tip-wrap:hover .tip-top{transform:translate(-50%,0)}
+  .tip-top::after{bottom:-4px;left:50%;margin-left:-4px}
+  .tip-bottom{top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px)}
+  .tip-wrap:hover .tip-bottom{transform:translate(-50%,0)}
+  .tip-bottom::after{top:-4px;left:50%;margin-left:-4px}
+  .tip-right{left:calc(100% + 10px);top:50%;transform:translate(-4px,-50%)}
+  .tip-wrap:hover .tip-right{transform:translate(0,-50%)}
+  .tip-right::after{left:-4px;top:50%;margin-top:-4px}
+
+  /* ---------- MODAL ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(10,10,10,.45);backdrop-filter:blur(6px);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s var(--ease);padding:20px}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .modal{background:var(--surface);border-radius:22px;width:100%;max-width:440px;box-shadow:var(--shadow-lg);transform:translateY(24px) scale(.96);transition:transform .4s var(--ease);max-height:90vh;overflow:auto}
+  .overlay.open .modal{transform:translateY(0) scale(1)}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px 0}
+  .modal-head h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .modal-x{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ink-3);transition:.2s}
+  .modal-x:hover{background:var(--bg-soft);color:var(--ink)}
+  .modal-body{padding:14px 24px 24px;color:var(--ink-2);font-size:15px}
+  .modal-foot{display:flex;gap:10px;justify-content:flex-end;padding:0 24px 24px}
+  .sheet{padding:20px}
+
+  /* ---------- TOASTS ---------- */
+  .toast-wrap{position:fixed;bottom:24px;right:24px;z-index:1100;display:flex;flex-direction:column;gap:10px;max-width:min(360px,calc(100vw-40px))}
+  .toast{background:var(--ink);color:#fff;padding:14px 18px;border-radius:14px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow-lg);animation:toastIn .5s var(--ease)}
+  @keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+  .toast .ticon{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px}
+  .toast p{font-size:13.5px;line-height:1.4}
+  .toast small{display:block;color:rgba(255,255,255,.6);font-size:11px;margin-top:2px}
+  .toast.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+
+  /* ---------- AVATAR ---------- */
+  .avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#1a1a1a,#0a0a0a);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;border:2px solid var(--surface);box-shadow:var(--shadow-sm)}
+  .avatar.grad{background:linear-gradient(135deg,#434343,#111)}
+  .avatar.light{background:var(--bg-soft);color:var(--ink)}
+  .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+  .avatar-stack{display:flex}
+  .avatar-stack .avatar{margin-left:-12px}
+  .avatar-stack .avatar:first-child{margin-left:0}
+
+  /* ---------- STATS ---------- */
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:4px;transition:.3s var(--ease)}
+  .stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .stat .st-label{font-size:13px;color:var(--ink-3);font-weight:500}
+  .stat .st-value{font-size:32px;font-weight:800;letter-spacing:-.03em}
+  .stat .st-delta{font-size:12px;font-weight:600;color:#1a7f37}
+  .stat .st-delta.down{color:#c2410c}
+  .stat .st-spark{margin-top:10px}
+
+  /* ---------- LIST / TABLE ---------- */
+  .list{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+  .list-row{display:flex;align-items:center;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line);transition:background .2s}
+  .list-row:last-child{border-bottom:none}
+  .list-row:hover{background:var(--bg-soft)}
+  .list-row .li{width:38px;height:38px;border-radius:10px;background:var(--bg-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .list-row .t{flex:1}
+  .list-row .t b{display:block;font-size:14px;font-weight:600}
+  .list-row .t small{font-size:12px;color:var(--ink-3)}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  table th{text-align:left;font-size:12px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;padding:12px 16px;border-bottom:1px solid var(--line)}
+  table td{padding:14px 16px;border-bottom:1px solid var(--line);color:var(--ink-2)}
+  table tr:last-child td{border-bottom:none}
+  table tbody tr{transition:background .2s}
+  table tbody tr:hover{background:var(--bg-soft)}
+
+  /* ---------- LOADERS ---------- */
+  .spin{width:26px;height:26px;border:3px solid var(--line-2);border-top-color:var(--ink);border-radius:50%;animation:rot .8s linear infinite}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  .dots{display:flex;gap:6px}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--ink);animation:dot 1.2s infinite}
+  .dots i:nth-child(2){animation-delay:.15s}
+  .dots i:nth-child(3){animation-delay:.3s}
+  @keyframes dot{0%,100%{transform:scale(.5);opacity:.4}50%{transform:scale(1);opacity:1}}
+  .skeleton{background:linear-gradient(90deg,var(--bg-soft) 25%,var(--line) 37%,var(--bg-soft) 63%);background-size:400% 100%;animation:ske 1.4s infinite;border-radius:10px}
+  @keyframes ske{0%{background-position:100% 0}100%{background-position:0 0}}
+
+  /* ---------- NAV DRAWER (mobile) ---------- */
+  .drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--surface);z-index:1200;transform:translateX(-100%);transition:transform .45s var(--ease);box-shadow:var(--shadow-lg);display:flex;flex-direction:column}
+  .drawer.open{transform:translateX(0)}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid var(--line)}
+  .drawer-body{padding:12px;flex:1;overflow:auto}
+  .drawer a{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:12px;font-weight:500;color:var(--ink-2);margin-bottom:2px;transition:.2s}
+  .drawer a:hover,.drawer a.on{background:var(--bg-soft);color:var(--ink)}
+  .scrim{position:fixed;inset:0;background:rgba(10,10,10,.4);z-index:1150;opacity:0;pointer-events:none;transition:.35s}
+  .scrim.open{opacity:1;pointer-events:auto}
+
+  /* ---------- REVEAL ANIMATIONS ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.vis{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.05s}
+  .reveal.d2{transition-delay:.12s}
+  .reveal.d3{transition-delay:.2s}
+  .reveal.d4{transition-delay:.28s}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* magnetic + spotlight */
+  .mag{transition:transform .25s var(--ease)}
+
+  /* ---------- 3D ---------- */
+  .cube-scene{width:170px;height:170px;perspective:700px;margin:0 auto}
+  .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:cubeRot 14s linear infinite}
+  .cube i{position:absolute;inset:0;border:1.5px solid var(--ink);background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 40px rgba(0,0,0,.05)}
+  .cube i.f{transform:translateZ(85px)}
+  .cube i.b{transform:rotateY(180deg) translateZ(85px)}
+  .cube i.l{transform:rotateY(-90deg) translateZ(85px)}
+  .cube i.r{transform:rotateY(90deg) translateZ(85px)}
+  .cube i.t{transform:rotateX(90deg) translateZ(85px)}
+  .cube i.bo{transform:rotateX(-90deg) translateZ(85px)}
+  @keyframes cubeRot{0%{transform:rotateX(-20deg) rotateY(0)}100%{transform:rotateX(-20deg) rotateY(360deg)}}
+
+  /* ---------- BOTTOM NAV (mobile) ---------- */
+  .bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:900;display:none;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);padding:8px;gap:4px}
+  .bottomnav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 16px;border-radius:14px;font-size:10px;font-weight:600;color:var(--ink-3);transition:.2s;min-width:60px}
+  .bottomnav a.on{background:var(--ink);color:#fff}
+  .bottomnav a svg{width:20px;height:20px}
+  .burger{display:none;width:40px;height:40px;border-radius:11px;align-items:center;justify-content:center;margin-left:auto}
+
+  .icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:12px}
+  .icon-cell{height:52px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink);transition:.25s var(--ease)}
+  .icon-cell:hover{transform:translateY(-3px);background:var(--ink);color:#fff;box-shadow:var(--shadow)}
+  .icon-cell svg{width:22px;height:22px}
+
+  .foot{text-align:center;padding:40px 24px 120px;color:var(--ink-3);font-size:13px}
+  .foot b{color:var(--ink)}
+
+  @media (max-width:900px){
+    .sidebar{display:none}
+    .nav-links{display:none}
+    .burger{display:flex}
+    .bottomnav{display:flex}
+    .content{padding-bottom:30px}
+  }
+  @media (max-width:560px){
+    .stage-body{padding:22px}
+    .hero{padding:100px 0 50px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#hero">
+      <span class="logo"></span>
+      DOMINIFY
+    </a>
+    <div class="nav-links" id="navlinks">
+      <a href="#colors">Цвета</a>
+      <a href="#buttons">Кнопки</a>
+      <a href="#inputs">Поля</a>
+      <a href="#cards">Карточки</a>
+      <a href="#3d">3D</a>
+      <a href="#feedback">Уведомления</a>
+    </div>
+    <button class="btn-nav" onclick="openModal()">Скачать
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+    </button>
+    <button class="burger" id="burger" onclick="toggleDrawer(true)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero" id="hero">
+  <canvas class="bg-canvas" id="heroCanvas"></canvas>
+  <div class="wrap hero-inner">
+    <div class="eyebrow reveal"><span class="dot"></span>Design System · White Minimal · v2.0</div>
+    <h1 class="reveal d1">DOMINIFY<br><span class="thin">UI Kit</span></h1>
+    <p class="reveal d2">Единый набор компонентов дизайна в стиле claude.ai — белая база, минимализм, чёрные акценты. Кнопки, формы, карточки, анимации, переходы, подсветки и 3D. Адаптивно для веба и мобильных.</p>
+    <div class="hero-cta reveal d3">
+      <button class="btn btn-primary btn-lg mag" data-strength="30" onclick="scrollTo('colors')">
+        Начать просмотр
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+      </button>
+      <button class="btn btn-outline btn-lg mag" data-strength="30" onclick="scrollTo('3d')">3D эффекты</button>
+    </div>
+  </div>
+</header>
+
+<!-- marquee -->
+<div class="marquee">
+  <div class="marquee-track" id="marquee">
+    <span><b>Buttons</b> · Inputs · Cards · Badges · Toasts · Tooltips · Modals · Tabs · <b>3D</b> · Loaders · Tables · Forms · Navigation</span>
+  </div>
+</div>
+
+<!-- ==================== LAYOUT ==================== -->
+<div class="wrap layout">
+  <aside class="sidebar" id="sidebar">
+    <ul>
+      <li><a href="#colors"><span class="num">01</span>Цвета</a></li>
+      <li><a href="#typography"><span class="num">02</span>Типографика</a></li>
+      <li><a href="#buttons"><span class="num">03</span>Кнопки</a></li>
+      <li><a href="#inputs"><span class="num">04</span>Поля и формы</a></li>
+      <li><a href="#cards"><span class="num">05</span>Карточки</a></li>
+      <li><a href="#badges"><span class="num">06</span>Бейджи и чипы</a></li>
+      <li><a href="#navigation"><span class="num">07</span>Навигация</a></li>
+      <li><a href="#avatars"><span class="num">08</span>Аватары</a></li>
+      <li><a href="#data"><span class="num">09</span>Данные</a></li>
+      <li><a href="#feedback"><span class="num">10</span>Уведомления</a></li>
+      <li><a href="#progress"><span class="num">11</span>Прогресс</a></li>
+      <li><a href="#3d"><span class="num">12</span>3D и эффекты</a></li>
+      <li><a href="#icons"><span class="num">13</span>Иконки</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+
+    <!-- ===== COLORS ===== -->
+    <section class="section" id="colors">
+      <div class="sec-head reveal">
+        <div class="kicker">01 · Palette</div>
+        <h2>Цвета</h2>
+        <p>Белая основа, чёрный акцент и нейтральная шкала серого. Минимализм в чистом виде.</p>
+      </div>
+      <div class="swatches reveal">
+        <div class="swatch"><div class="color"><i style="background:#ffffff"></i></div><div class="meta"><span class="name">Surface</span><span class="hex">#FFFFFF</span></div></div>
+        <div class="swatch"><div class="color"><i style="background:#fbfbfa"></i></div><div class="meta"><span class="name">Background</span><span class="hex">#FB FBFA</span></div></div>
+        <div class="swatch"><div class="color"><i style="background:#f3f3f1"></i></div><div class="meta"><span class="name">Soft</span><span class="hex">#F3F3F1</span></div></div>
+        <div class="swatch"><div class="color"><i style="background:#e8e8e4"></i></div><div class="meta"><span class="name">Line</span><span class="hex">#E8E8E4</span></div></div>
+        <div class="swatch"><div class="color"><i style="background:#deded9"></i></div><div class="meta"><span class="name">Line-2</span><span class="hex">#DEDED9</span></div></div>
+        <div class="swatch"><div class="color"><i style="background:#8a8a85"></i></div><div class="meta"><span class="name">Ink-3</span><span class="hex">#8A8A85</span></div></div>
+        <div class="swatch"><div class="color"><i style="background:#4a4a46"></i></div><div class="meta"><span class="name">Ink-2</span><span class="hex">#4A4A46</span></div></div>
+        <div class="swatch"><div class="color"><i style="background:#0a0a0a"></i></div><div class="meta"><span class="name">Ink / Accent</span><span class="hex">#0A0A0A</span></div></div>
+        <div class="swatch"><div class="color"><i style="background:#1a7f37"></i></div><div class="meta"><span class="name">Success</span><span class="hex">#1A7F37</span></div></div>
+        <div class="swatch"><div class="color"><i style="background:#c2410c"></i></div><div class="meta"><span class="name">Danger</span><span class="hex">#C2410C</span></div></div>
+        <div class="swatch"><div class="color"><i style="background:#9a6700"></i></div><div class="meta"><span class="name">Warning</span><span class="hex">#9A6700</span></div></div>
+        <div class="swatch"><div class="color"><i style="background:#0969da"></i></div><div class="meta"><span class="name">Info</span><span class="hex">#0969DA</span></div></div>
+      </div>
+    </section>
+
+    <!-- ===== TYPOGRAPHY ===== -->
+    <section class="section" id="typography">
+      <div class="sec-head reveal">
+        <div class="kicker">02 · Typography</div>
+        <h2>Типографика</h2>
+        <p>Системный шрифт с плотными заголовками и мягким letter-spacing.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-bar"><div class="dots"><i></i><i></i><i></i></div><span class="title">Display / Headings / Body</span></div>
+        <div class="stage-body" style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-.04em">Display — Дизайн</div>
+          <div style="font-size:32px;font-weight:800;letter-spacing:-.03em">Heading 1 — Кнопки и формы</div>
+          <div style="font-size:25px;font-weight:700;letter-spacing:-.02em">Heading 2 — Компоненты</div>
+          <div style="font-size:20px;font-weight:650">Heading 3 — Типографика</div>
+          <div style="font-size:16px;font-weight:600">Subheadline — System font stack</div>
+          <div style="font-size:16px;color:var(--ink-2)">Body — Это текст абзаца. Белый минимализм, нейтральный серый, мягкие линии и много воздуха. Отлично читается на любом экране.</div>
+          <div style="font-size:14px;color:var(--ink-3)">Caption — вторичный текст, подписи, пояснения и метаданные.</div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">UPPERCASE LABEL — для микро-заголовков</div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px">
+            <span style="font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--bg-soft);padding:4px 9px;border-radius:7px">code — monospace</span>
+            <span style="font-weight:700;background:var(--ink);color:#fff;padding:4px 9px;border-radius:7px">Strong</span>
+            <span style="text-decoration:underline">Underline</span>
+            <span style="background:#fdf0d9;padding:1px 4px;border-radius:4px">Маркер</span>
+            <span style="text-decoration:line-through;color:var(--ink-3)">strikethrough</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BUTTONS ===== -->
+    <section class="section" id="buttons">
+      <div class="sec-head reveal">
+        <div class="kicker">03 · Buttons</div>
+        <h2>Кнопки</h2>
+        <p>От первичных чёрных до прозрачных. Со светом, магнитным эффектом и состояниями.</p>
+      </div>
+      <div class="tabrow reveal" id="btnTab">
+        <button class="tab on" data-btntab="base">Варианты</button>
+        <button class="tab" data-btntab="size">Размеры</button>
+        <button class="tab" data-btntab="state">Состояния</button>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-bar"><div class="dots"><i></i><i></i><i></i></div><span class="title">Button variations</span></div>
+        <div class="stage-body stage-variant" id="btnStage"></div>
+      </div>
+    </section>
+
+    <!-- ===== INPUTS ===== -->
+    <section class="section" id="inputs">
+      <div class="sec-head reveal">
+        <div class="kicker">04 · Forms</div>
+        <h2>Поля и формы</h2>
+        <p>Инпуты, селекты, тумблеры, чекбоксы, слайдеры и сегментированный контроль.</p>
+      </div>
+      <div class="tabrow reveal" id="inTab">
+        <button class="tab on" data-intab="text">Текстовые</button>
+        <button class="tab" data-intab="choice">Выбор</button>
+        <button class="tab" data-intab="control">Контролы</button>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-bar"><div class="dots"><i></i><i></i><i></i></div><span class="title">Input components</span></div>
+        <div class="stage-body" id="inStage"></div>
+      </div>
+    </section>
+
+    <!-- ===== CARDS ===== -->
+    <section class="section" id="cards">
+      <div class="sec-head reveal">
+        <div class="kicker">05 · Cards</div>
+        <h2>Карточки</h2>
+        <p>Подъём при наведении, 3D‑tilt с глубиной и анимированные градиенты.</p>
+      </div>
+      <div class="tabrow reveal" id="cardTab">
+        <button class="tab on" data-cardtab="basic">Базовые</button>
+        <button class="tab" data-cardtab="tilt">3D Tilt</button>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-bar"><div class="dots"><i></i><i></i><i></i></div><span class="title">Card components</span></div>
+        <div class="stage-body" id="cardStage"></div>
+      </div>
+    </section>
+
+    <!-- ===== BADGES ===== -->
+    <section class="section" id="badges">
+      <div class="sec-head reveal">
+        <div class="kicker">06 · Badges & Chips</div>
+        <h2>Бейджи и чипы</h2>
+        <p>Статусы, теги и фильтры. Компактные, с точками и крестиками.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-bar"><div class="dots"><i></i><i></i><i></i></div><span class="title">Badges</span></div>
+        <div class="stage-body stage-col">
+          <div class="stage-variant">
+            <span class="badge badge-ink">Primary</span>
+            <span class="badge badge-soft">Soft</span>
+            <span class="badge badge-line">Outline</span>
+            <span class="badge badge-green"><i class="bdot"></i>Активный</span>
+            <span class="badge badge-red"><i class="bdot"></i>Ошибка</span>
+            <span class="badge badge-amber"><i class="bdot"></i>Ожидание</span>
+            <span class="badge badge-ink">New</span>
+          </div>
+          <div class="stage-label">Chips</div>
+          <div class="stage-variant">
+            <span class="chip">Тег <i class="x">✕</i></span>
+            <span class="chip">Дизайн</span>
+            <span class="chip dark">Активный ✕</span>
+            <span class="chip">#ui-kit</span>
+            <span class="chip"><span style="width:8px;height:8px;border-radius:50%;background:#1a7f37"></span>Онлайн</span>
+          </div>
+          <div class="stage-label">Status dots</div>
+          <div class="stage-variant">
+            <span class="badge badge-line" style="gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:#1a7f37"></span>Success</span>
+            <span class="badge badge-line" style="gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:#c2410c"></span>Error</span>
+            <span class="badge badge-line" style="gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:#9a6700"></span>Pending</span>
+            <span class="badge badge-line" style="gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:#deded9"></span>Offline</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NAVIGATION ===== -->
+    <section class="section" id="navigation">
+      <div class="sec-head reveal">
+        <div class="kicker">07 · Navigation</div>
+        <h2>Навигация</h2>
+        <p>Вкладки, сегменты, дропдауны, аккордеон и диалог.</p>
+      </div>
+      <div class="tabrow reveal" id="navTab">
+        <button class="tab on" data-navtab="tabs">Вкладки</button>
+        <button class="tab" data-navtab="drop">Меню</button>
+        <button class="tab" data-navtab="acc">Аккордеон</button>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-bar"><div class="dots"><i></i><i></i><i></i></div><span class="title">Navigation components</span></div>
+        <div class="stage-body" id="navStage"></div>
+      </div>
+    </section>
+
+    <!-- ===== AVATARS ===== -->
+    <section class="section" id="avatars">
+      <div class="sec-head reveal">
+        <div class="kicker">08 · Avatars</div>
+        <h2>Аватары</h2>
+        <p>Инициалы, градиенты, изображения и стеки.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-bar"><div class="dots"><i></i><i></i><i></i></div><span class="title">Avatar</span></div>
+        <div class="stage-body stage-col">
+          <div class="stage-variant">
+            <span class="avatar">АК</span>
+            <span class="avatar grad">ДМ</span>
+            <span class="avatar light">SV</span>
+            <span class="avatar" style="width:56px;height:56px;font-size:17px">АС</span>
+            <span class="avatar" style="width:32px;height:32px;font-size:11px">ТК</span>
+          </div>
+          <div class="stage-label">Stack</div>
+          <div class="avatar-stack">
+            <span class="avatar">АК</span>
+            <span class="avatar grad">ДМ</span>
+            <span class="avatar light">SV</span>
+            <span class="avatar" style="background:var(--ink);color:#fff">+5</span>
+          </div>
+          <div class="stage-label">With presence</div>
+          <div class="stage-variant">
+            <span class="avatar" style="position:relative"><span style="position:absolute;bottom:0;right:0;width:12px;height:12px;border-radius:50%;background:#1a7f37;border:2px solid #fff"></span>АК</span>
+            <span class="avatar" style="position:relative"><span style="position:absolute;bottom:0;right:0;width:12px;height:12px;border-radius:50%;background:#c2410c;border:2px solid #fff"></span>ДМ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DATA ===== -->
+    <section class="section" id="data">
+      <div class="sec-head reveal">
+        <div class="kicker">09 · Data</div>
+        <h2>Данные</h2>
+        <p>Таблицы, списки, статистика с графиками и скелетоны загрузки.</p>
+      </div>
+      <div class="tabrow reveal" id="dataTab">
+        <button class="tab on" data-datatab="table">Таблица</button>
+        <button class="tab" data-datatab="stats">Статистика</button>
+        <button class="tab" data-datatab="loading">Загрузка</button>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-bar"><div class="dots"><i></i><i></i><i></i></div><span class="title">Data display</span></div>
+        <div class="stage-body" id="dataStage"></div>
+      </div>
+    </section>
+
+    <!-- ===== FEEDBACK ===== -->
+    <section class="section" id="feedback">
+      <div class="sec-head reveal">
+        <div class="kicker">10 · Feedback</div>
+        <h2>Уведомления</h2>
+        <p>Тосты, тултипы и модальные окна. Всё с плавными переходами.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-bar"><div class="dots"><i></i><i></i><i></i></div><span class="title">Notifications & dialogs</span></div>
+        <div class="stage-body stage-col">
+          <div class="stage-label">Tooltips</div>
+          <div class="stage-variant">
+            <div class="tip-wrap"><button class="btn btn-outline">Hover me (top)</button><span class="tip tip-top">Подсказка сверху</span></div>
+            <div class="tip-wrap"><button class="btn btn-outline">Hover me (bottom)</button><span class="tip tip-bottom">Подсказка снизу</span></div>
+            <div class="tip-wrap"><button class="btn btn-outline">Right</button><span class="tip tip-right">Сбоку справа</span></div>
+          </div>
+          <div class="stage-label">Toasts</div>
+          <div class="stage-variant">
+            <button class="btn btn-primary" onclick="showToast('success')">Успех</button>
+            <button class="btn btn-outline" onclick="showToast('error')">Ошибка</button>
+            <button class="btn btn-outline" onclick="showToast('info')">Инфо</button>
+            <button class="btn btn-outline" onclick="showToast('plain')">Простой</button>
+          </div>
+          <div class="stage-label">Dialog</div>
+          <div class="stage-variant">
+            <button class="btn btn-primary" onclick="openModal()">Открыть модалку</button>
+            <button class="btn btn-outline" onclick="openSheet()">Bottom Sheet (моб.)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROGRESS ===== -->
+    <section class="section" id="progress">
+      <div class="sec-head reveal">
+        <div class="kicker">11 · Progress</div>
+        <h2>Прогресс и лоадеры</h2>
+        <p>Полосы, кольца, спиннеры и точечные индикаторы.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-bar"><div class="dots"><i></i><i></i><i></i></div><span class="title">Loading states</span></div>
+        <div class="stage-body stage-col">
+          <div class="stage-label">Progress bars</div>
+          <div class="stage-col" style="gap:12px">
+            <div class="progress" data-bar><div style="width:72%"></div></div>
+            <div class="progress" data-bar><div style="width:45%"></div></div>
+            <div class="progress striped" data-bar><div style="width:88%"></div></div>
+          </div>
+          <div class="stage-label">Indeterminate</div>
+          <div class="progress striped" data-bar><div style="width:100%;animation:none;background-image:linear-gradient(90deg,var(--ink) 25%,#444 50%,var(--ink) 75%);background-size:200% 100%;animation:indet 1.2s linear infinite"></div></div>
+          <style>@keyframes indet{to{background-position:-200% 0}}</style>
+          <div class="stage-variant" style="margin-top:10px;gap:30px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div class="ring" data-ring><svg width="56" height="56"><circle class="track" cx="28" cy="28" r="24" fill="none" stroke-width="5"/><circle class="val" cx="28" cy="28" r="24" fill="none" stroke-width="5"/></svg><span>0%</span></div><span style="font-size:12px;color:var(--ink-3)">Ring</span></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div class="spin"></div><span style="font-size:12px;color:var(--ink-3)">Spinner</span></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div class="dots"><i></i><i></i><i></i></div><span style="font-size:12px;color:var(--ink-3)">Dots</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px;width:140px"><div class="skeleton" style="height:12px;width:100%"></div><div class="skeleton" style="height:12px;width:70%"></div><div class="skeleton" style="height:12px;width:85%"></div><span style="font-size:12px;color:var(--ink-3)">Skeleton</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3D ===== -->
+    <section class="section" id="3d">
+      <div class="sec-head reveal">
+        <div class="kicker">12 · 3D & Effects</div>
+        <h2>3D и эффекты</h2>
+        <p>CSS‑куб, интерактивный canvas‑шейп, 3D‑tilt карточки и неоновые подсветки.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-bar"><div class="dots"><i></i><i></i><i></i></div><span class="title">3D showcase</span></div>
+        <div class="stage-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;align-items:center">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+            <div class="cube-scene"><div class="cube">
+              <i class="f">◆</i><i class="b">◆</i><i class="l">◆</i><i class="r">◆</i><i class="t">◆</i><i class="bo">◆</i>
+            </div></div>
+            <span style="font-size:13px;color:var(--ink-3)">CSS 3D cube · pure CSS</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+            <div style="width:220px;height:220px;border-radius:20px;overflow:hidden;border:1px solid var(--line)"><canvas id="shapeCanvas" style="width:100%;height:100%"></canvas></div>
+            <span style="font-size:13px;color:var(--ink-3)">Interactive 3D shape (canvas)</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card-3d" data-glow><canvas class="glow-canvas"></canvas><h4>Неоновая подсветка</h4><p>Двигай курсором — подсветка следует за ним.</p></div>
+            <span style="font-size:13px;color:var(--ink-3)">Spotlight / glow following cursor</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ICONS ===== -->
+    <section class="section" id="icons">
+      <div class="sec-head reveal">
+        <div class="kicker">13 · Icons</div>
+        <h2>Иконки</h2>
+        <p>Линейный набор 24px, stroke‑иконки в едином стиле.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="stage-bar"><div class="dots"><i></i><i></i><i></i></div><span class="title">Icon set</span></div>
+        <div class="stage-body">
+          <div class="icon-grid" id="iconGrid"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ==================== DRAWER (mobile) ==================== -->
+<div class="scrim" id="scrim" onclick="toggleDrawer(false)"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <a class="brand" href="#hero" onclick="toggleDrawer(false)"><span class="logo"></span> DOMINIFY</a>
+    <button class="modal-x" onclick="toggleDrawer(false)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <a href="#colors" onclick="toggleDrawer(false)"><span class="num" style="color:var(--ink-3);font-size:11px">01</span>Цвета</a>
+    <a href="#typography" onclick="toggleDrawer(false)"><span class="num" style="color:var(--ink-3);font-size:11px">02</span>Типографика</a>
+    <a href="#buttons" onclick="toggleDrawer(false)"><span class="num" style="color:var(--ink-3);font-size:11px">03</span>Кнопки</a>
+    <a href="#inputs" onclick="toggleDrawer(false)"><span class="num" style="color:var(--ink-3);font-size:11px">04</span>Поля и формы</a>
+    <a href="#cards" onclick="toggleDrawer(false)"><span class="num" style="color:var(--ink-3);font-size:11px">05</span>Карточки</a>
+    <a href="#badges" onclick="toggleDrawer(false)"><span class="num" style="color:var(--ink-3);font-size:11px">06</span>Бейджи</a>
+    <a href="#navigation" onclick="toggleDrawer(false)"><span class="num" style="color:var(--ink-3);font-size:11px">07</span>Навигация</a>
+    <a href="#avatars" onclick="toggleDrawer(false)"><span class="num" style="color:var(--ink-3);font-size:11px">08</span>Аватары</a>
+    <a href="#data" onclick="toggleDrawer(false)"><span class="num" style="color:var(--ink-3);font-size:11px">09</span>Данные</a>
+    <a href="#feedback" onclick="toggleDrawer(false)"><span class="num" style="color:var(--ink-3);font-size:11px">10</span>Уведомления</a>
+    <a href="#progress" onclick="toggleDrawer(false)"><span class="num" style="color:var(--ink-3);font-size:11px">11</span>Прогресс</a>
+    <a href="#3d" onclick="toggleDrawer(false)"><span class="num" style="color:var(--ink-3);font-size:11px">12</span>3D</a>
+    <a href="#icons" onclick="toggleDrawer(false)"><span class="num" style="color:var(--ink-3);font-size:11px">13</span>Иконки</a>
+  </div>
+</div>
+
+<!-- ==================== MODAL ==================== -->
+<div class="overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Скачать UI Kit</h3>
+      <button class="modal-x" onclick="closeModal()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom:14px">Оставь email — пришлём Figma‑файл и CSS с компонентами.</p>
+      <div class="field" style="max-width:none">
+        <input type="email" placeholder="you@example.com" id="dlEmail">
+        <span class="hint">Без спама. Только исходники дизайн‑системы.</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal()">Отмена</button>
+      <button class="btn btn-primary" onclick="closeModal();showToast('success')">Отправить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== BOTTOM SHEET ==================== -->
+<div class="overlay" id="sheetOverlay" onclick="if(event.target===this)closeSheet()" style="align-items:flex-end">
+  <div class="modal sheet">
+    <div style="width:44px;height:5px;border-radius:100px;background:var(--line-2);margin:0 auto 14px"></div>
+    <div class="modal-body" style="padding:0">
+      <div class="list" style="border:none">
+        <div class="list-row" style="cursor:pointer"><span class="li">📋</span><div class="t"><b>Копировать ссылку</b><small>Поделиться с командой</small></div></div>
+        <div class="list-row" style="cursor:pointer"><span class="li">⭐</span><div class="t"><b>В избранное</b><small>Сохранить для быстрого доступа</small></div></div>
+        <div class="list-row" style="cursor:pointer"><span class="li">💾</span><div class="t"><b>Экспорт</b><small>Figma / Sketch / CSS</small></div></div>
+        <div class="list-row" style="cursor:pointer;color:#c2410c"><span class="li">🗑</span><div class="t"><b>Удалить</b><small>Необратимое действие</small></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TOASTS ==================== -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ==================== BOTTOM NAV ==================== -->
+<nav class="bottomnav" id="bottomnav">
+  <a href="#buttons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="11" rx="3"/><path d="M7 20h10M9 17h6"/></svg>Кнопки</a>
+  <a href="#cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 9h10M7 13h6"/></svg>Карточки</a>
+  <a href="#3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v12l-8 4-8-4V6z"/><path d="M12 22V12M12 12L4 8M12 12l8-4"/></svg>3D</a>
+  <a href="#feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-9-9"/><path d="M21 3l-9 9M21 3h-5M21 3v5"/></svg>Активность</a>
+</nav>
+
+<div class="foot">DOMINIFY UI Kit · <b>White minimal · Black accent</b> · Адаптивно для web & mobile · 2026</div>
+
+<script>
+/* ============ Icons ============ */
+const ICONS = {
+  home:'<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  bell:'<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1l2.1-2.1M17 7l2.1-2.1"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+  heart:'<path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6C19 16.5 12 21 12 21z"/>',
+  star:'<path d="M12 3l2.7 5.6 6 .9-4.3 4.2 1 6-5.4-2.9-5.4 2.9 1-6L3.3 9.5l6-.9z"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  check:'<path d="M5 13l4 4L19 7"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  chev:'<path d="M9 6l6 6-6 6"/>',
+  up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  download:'<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/>',
+  file:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/>',
+  camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  edit:'<path d="M4 20h4L19 9a2 2 0 00-3-3L5 17z"/><path d="M14 6l3 3"/>',
+  trash:'<path d="M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M6 7l1 13h10l1-13"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  arrowR:'<path d="M5 12h14m0 0l-6-6m6 6l-6 6"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/>',
+  shield:'<path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>',
+  layers:'<path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/>'
+};
+let iconGrid=document.getElementById('iconGrid');
+Object.entries(ICONS).forEach(([n,d])=>{
+  let cell=document.createElement('div');cell.className='icon-cell';
+  cell.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+  cell.title=n;iconGrid.appendChild(cell);
+});
+const ic=(d,sz=16)=>'<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+
+/* ============ Buttons stage ============ */
+const btnStages={
+  base:`<div class="stage-variant">
+    <button class="btn btn-primary">Primary <span class="shine"></span></button>
+    <button class="btn btn-outline">Outline</button>
+    <button class="btn btn-ghost">Ghost</button>
+    <button class="btn btn-primary btn-round">Pill</button>
+    <button class="btn btn-outline btn-round" style="gap:8px">${ic(ICONS.heart,16)} With icon</button>
+    <button class="btn btn-primary btn-icon" onclick="showToast('info')">${ic(ICONS.plus,20)}</button>
+    <button class="btn btn-ghost btn-icon">${ic(ICONS.more?ICONS.arrowR:ICONS.settings,20)}</button>
+  </div>
+  <div class="stage-variant" style="margin-top:18px">
+    <button class="btn btn-primary btn-round" onclick="this.innerHTML='<span class=btn-loader><i></i><i></i><i></i></span> Загрузка'">Loading…</button>
+    <button class="btn btn-outline">Hover to shine <span class="shine" style="background:linear-gradient(105deg,transparent,rgba(10,10,10,.08),transparent)"></span></button>
+  </div>`,
+  size:`<div class="stage-variant">
+    <button class="btn btn-primary btn-sm">Small</button>
+    <button class="btn btn-primary">Medium</button>
+    <button class="btn btn-primary btn-lg">Large</button>
+    <button class="btn btn-primary btn-round btn-lg">Large pill</button>
+  </div>
+  <div class="stage-variant" style="margin-top:18px">
+    <button class="btn btn-outline btn-sm">Small</button>
+    <button class="btn btn-outline">Medium</button>
+    <button class="btn btn-outline btn-lg">Large</button>
+  </div>`,
+  state:`<div class="stage-variant">
+    <button class="btn btn-primary" disabled>Disabled</button>
+    <button class="btn btn-outline" disabled>Disabled</button>
+    <button class="btn btn-primary btn-round">${ic(ICONS.download,15)} Default</button>
+    <div class="field" style="max-width:180px;margin:0"><label>Enter to enable</label><input type="text" placeholder="типни что-нибудь" id="btnEnabled"></div>
+    <button class="btn btn-primary" id="btnDyn" disabled>Enabled</button>
+  </div>`
+};
+let btnStage=document.getElementById('btnStage');
+function renderBtn(t){btnStage.innerHTML=btnStages[t]||btnStages.base;
+  if(t==='state'){let inp=document.getElementById('btnEnabled'),b=document.getElementById('btnDyn');
+    inp.addEventListener('input',()=>{b.disabled=!inp.value.trim();if(!inp.value.trim())b.classList.add('btn-primary');});}
+}
+renderBtn('base');
+document.querySelectorAll('#btnTab .tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('#btnTab .tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');renderBtn(t.dataset.btntab);
+}));
+
+/* ============ Inputs stage ============ */
+const inStages={
+  text:`<div class="stage-col">
+    <div class="stage-variant" style="gap:22px">
+      <div class="field"><label>Имя</label><div class="input-wrap with-icon">${ic(ICONS.user,18,'')}<input type="text" placeholder="Александр"></div></div>
+      <div class="field"><label>Email</label><div class="input-wrap with-icon">${ic(ICONS.mail,18,'')}<input type="email" placeholder="you@example.com"></div></div>
+    </div>
+    <div class="stage-variant" style="gap:22px">
+      <div class="field"><label>Пароль</label><div class="input-wrap with-icon">${ic(ICONS.lock,18,'')}<input type="password" value="password123"></div></div>
+      <div class="field"><label>Поиск</label><div class="input-wrap with-icon">${ic(ICONS.search,18,'')}<input type="search" placeholder="Найти…"><span class="icon right" style="position:absolute;right:14px;top:50%;transform:translateY(-50%)">${ic(ICONS.x,15,'')}</span></div></div>
+    </div>
+    <div class="stage-variant" style="gap:22px">
+      <div class="field"><label>С ошибкой</label><div class="input-wrap"><input type="text" value="Неверный email" class="input-err"></div><span class="error">${ic(ICONS.x,12,'')} Проверьте формат</span></div>
+      <div class="field"><label>Успешно</label><div class="input-wrap with-icon">${ic(ICONS.check,18,'')}<input type="text" value="alex@mail.ru" class="input-success"></div><span class="hint" style="color:#1a7f37">✓ Сохранено</span></div>
+    </div>
+    <div class="stage-variant" style="gap:22px">
+      <div class="field"><label>Сообщение</label><textarea placeholder="Напишите что-нибудь…"></textarea></div>
+      <div class="field"><label>Категория</label><select><option>Дизайн</option><option>Разработка</option><option>Маркетинг</option></select></div>
+    </div>
+  </div>`,
+  choice:`<div class="stage-col">
+    <div class="stage-label">Checkboxes</div>
+    <div class="stage-variant" style="gap:20px">
+      <label style="display:flex;align-items:center;gap:11px;font-size:15px;font-weight:500;cursor:pointer"><span class="check" onclick="this.classList.toggle('on')">${ic(ICONS.check)}</span> Дизайн</label>
+      <label style="display:flex;align-items:center;gap:11px;font-size:15px;font-weight:500;cursor:pointer"><span class="check on" onclick="this.classList.toggle('on')">${ic(ICONS.check)}</span> Разработка</label>
+      <label style="display:flex;align-items:center;gap:11px;font-size:15px;font-weight:500;cursor:pointer"><span class="check" onclick="this.classList.toggle('on')">${ic(ICONS.check)}</span> Маркетинг</label>
+    </div>
+    <div class="stage-label" style="margin-top:6px">Radio</div>
+    <div class="stage-variant" style="gap:20px">
+      <label style="display:flex;align-items:center;gap:11px;font-size:15px;font-weight:500;cursor:pointer"><span class="radio on" onclick="radioSelect(this)">${ic(ICONS.check)}</span> Лёгкий</label>
+      <label style="display:flex;align-items:center;gap:11px;font-size:15px;font-weight:500;cursor:pointer"><span class="radio" onclick="radioSelect(this)">${ic(ICONS.check)}</span> Средний</label>
+      <label style="display:flex;align-items:center;gap:11px;font-size:15px;font-weight:500;cursor:pointer"><span class="radio" onclick="radioSelect(this)">${ic(ICONS.check)}</span> Тяжёлый</label>
+    </div>
+    <div class="stage-label" style="margin-top:6px">Toggles</div>
+    <div class="stage-variant" style="gap:20px">
+      <label style="display:flex;align-items:center;gap:13px;font-size:15px;font-weight:500;cursor:pointer">Уведомления <span class="switch" onclick="this.classList.toggle('on')"></span></label>
+      <label style="display:flex;align-items:center;gap:13px;font-size:15px;font-weight:500;cursor:pointer">Тёмная тема <span class="switch on" onclick="this.classList.toggle('on')"></span></label>
+      <label style="display:flex;align-items:center;gap:13px;font-size:15px;font-weight:500;cursor:pointer">Звук <span class="switch" onclick="this.classList.toggle('on')"></span></label>
+    </div>
+  </div>`,
+  control:`<div class="stage-col">
+    <div class="stage-label">Slider</div>
+    <div class="field" style="max-width:340px"><input type="range" min="0" max="100" value="60"><span class="hint" id="rangeVal">Значение: 60%</span></div>
+    <div class="stage-label" style="margin-top:6px">Segmented control</div>
+    <div class="seg" id="segDemo"><span class="pill" id="segPill" style="left:4px;width:0"></span>
+      <button class="on" onclick="segMove(this,0)">Неделя</button>
+      <button onclick="segMove(this,1)">Месяц</button>
+      <button onclick="segMove(this,2)">Год</button>
+    </div>
+    <div class="stage-label" style="margin-top:14px">Stepper</div>
+    <div style="display:flex;align-items:center;gap:12px;font-weight:600">
+      <button class="btn btn-outline btn-icon" onclick="step(-1)">−</button>
+      <span id="stepVal" style="font-size:18px;min-width:24px;text-align:center">0</span>
+      <button class="btn btn-primary btn-icon" onclick="step(1)">+</button>
+    </div>
+  </div>`
+};
+let inStage=document.getElementById('inStage');
+function renderIn(t){inStage.innerHTML=inStages[t]||inStages.text;
+  if(t==='control'){let r=inStage.querySelector('input[type=range]');r.addEventListener('input',()=>{r.style.background='linear-gradient(90deg,var(--ink) '+r.value+'%,var(--line-2) '+r.value+'%)';document.getElementById('rangeVal').textContent='Значение: '+r.value+'%';});r.dispatchEvent(new Event('input'));
+    setTimeout(()=>{let s=document.getElementById('segDemo');let f=document.getElementById('segPill');f.style.width=s.querySelector('button.on').offsetWidth+'px';},50);
+  }
+}
+renderIn('text');
+document.querySelectorAll('#inTab .tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('#inTab .tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');renderIn(t.dataset.intab);
+}));
+let segBtns;
+function segMove(el,idx){
+  document.querySelectorAll('#segDemo button').forEach(b=>b.classList.remove('on'));el.classList.add('on');
+  let p=document.getElementById('segPill');let n=el.parentElement;
+  let left=4;for(let i=0;i<idx;i++){left+=n.children[i+1].offsetWidth+2;}
+  p.style.left=left+'px';p.style.width=el.offsetWidth+'px';
+}
+let stepV=0;function step(d){stepV+=d;document.getElementById('stepVal').textContent=stepV;}
+function radioSelect(el){el.parentElement.parentElement.querySelectorAll('.radio').forEach(r=>r.classList.remove('on'));el.classList.add('on');}
+
+/* ============ Cards stage ============ */
+const cardStages={
+  basic:`<div class="stage-grid">
+    <div class="card card-hover"><div class="card-icon">🎨</div><h4>Дизайн система</h4><p>Единый язык интерфейса для продуктов команды.</p></div>
+    <div class="card card-hover"><div class="card-icon">⚡</div><h4>Быстрый старт</h4><p>Готовые компоненты — просто подключи и используй.</p></div>
+    <div class="card card-hover"><div class="card-icon">📱</div><h4>Адаптивность</h4><p>Работает одинаково хорошо на вебе и на телефоне.</p></div>
+    <div class="card card-hover"><div class="card-icon">🔒</div><h4>Безопасность</h4><p>Данные защищены, доступ ограничен по ролям.</p></div>
+  </div>`,
+  tilt:`<div class="stage-grid">
+    <div class="card card-tilt" style="padding:28px"><div class="card-inner"><div class="card-icon">🚀</div><h4>3D Tilt</h4><p>Наведи — карточка повернётся за курсором.</p></div></div>
+    <div class="card card-tilt" style="padding:28px"><div class="card-inner"><div class="card-icon">💎</div><h4>Глубина</h4><p>Контент поднимается на слое выше фона.</p></div></div>
+    <div class="card card-tilt" style="padding:28px"><div class="card-inner"><div class="card-icon">✨</div><h4>Плавность</h4><p>Плавный переход с cubic-bezier easing.</p></div></div>
+    <div class="card card-tilt" style="padding:28px"><div class="card-inner"><div class="card-icon">🪄</div><h4>Интерактив</h4><p>Идеально для продуктовых лендингов.</p></div></div>
+  </div>`
+};
+let cardStage=document.getElementById('cardStage');
+function renderCard(t){cardStage.innerHTML=cardStages[t]||cardStages.basic;
+  if(t==='tilt')initTilt();
+}
+renderCard('basic');
+document.querySelectorAll('#cardTab .tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('#cardTab .tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');renderCard(t.dataset.cardtab);
+}));
+
+/* ============ Navigation stage ============ */
+const navStages={
+  tabs:`<div>
+    <div class="utabs">
+      <button class="utab on" onclick="utab(this,0)">Обзор</button>
+      <button class="utab" onclick="utab(this,1)">Компоненты</button>
+      <button class="utab" onclick="utab(this,2)">Стили</button>
+      <button class="utab" onclick="utab(this,3)">Токены</button>
+    </div>
+    <div class="panel on"><p style="color:var(--ink-2);font-size:14px">Обзор — здесь показан общий смысл раздела. Минимум текста, максимум воздуха и смысла.</p></div>
+    <div class="panel"><p style="color:var(--ink-2);font-size:14px">Компоненты — кнопки, карточки, формы и все остальные переиспользуемые элементы.</p></div>
+    <div class="panel"><p style="color:var(--ink-2);font-size:14px">Стили — типографика, отступы, тени, радиусы и другие дизайн‑токены.</p></div>
+    <div class="panel"><p style="color:var(--ink-2);font-size:14px">Токены — переменные для цветов, шрифтов и интервалов в одном месте.</p></div>
+  </div>`,
+  drop:`<div class="stage-variant" style="gap:30px">
+    <div class="dropdown" id="dd1">
+      <button class="btn btn-outline" onclick="dd(this,1)">Выпадающее меню ${ic(ICONS.chev,15)}</button>
+      <div class="menu">
+        <div class="mi">${ic(ICONS.user,16,'')} Профиль</div>
+        <div class="mi">${ic(ICONS.settings,16,'')} Настройки</div>
+        <div class="mi">${ic(ICONS.heart,16,'')} Избранное</div>
+        <div class="sep"></div>
+        <div class="mi danger">${ic(ICONS.trash,16,'')} Удалить</div>
+      </div>
+    </div>
+    <div class="dropdown" id="dd2">
+      <button class="btn btn-primary btn-round" onclick="dd(this,2)">Аккаунт</button>
+      <div class="menu" style="min-width:230px">
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 13px"><span class="avatar" style="width:38px;height:38px">АК</span><div><b style="font-size:14px">Александр К.</b><small style="color:var(--ink-3);font-size:12px">alex@mail.ru</small></div></div>
+        <div class="sep"></div>
+        <div class="mi">${ic(ICONS.file,16,'')} Мои проекты</div>
+        <div class="mi mi-ink">${ic(ICONS.check,16,'')} Обновить до Pro</div>
+      </div>
+    </div>
+  </div>`,
+  acc:`<div class="accordion" style="max-width:520px">
+    <div class="acc-item open">
+      <button class="acc-head" onclick="acc(this)">Что такое DOMINIFY? <span class="arr">${ic(ICONS.plus,18,'')}</span></button>
+      <div class="acc-body"><div><p>Это единая дизайн‑система в стиле claude.ai: белая база, чёрные акценты, минимализм и множество готовых компонентов с анимациями.</p></div></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-head" onclick="acc(this)">Где используется? <span class="arr">${ic(ICONS.plus,18,'')}</span></button>
+      <div class="acc-body"><div><p>В веб‑приложениях, лендингах, мобильных интерфейсах и продуктовых дашбордах. Компоненты адаптивны и легки.</p></div></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-head" onclick="acc(this)">Есть ли 3D? <span class="arr">${ic(ICONS.plus,18,'')}</span></button>
+      <div class="acc-body"><div><p>Да, в наборе есть CSS‑куб, интерактивная 3D‑сцена на canvas и tilt‑карточки с глубиной.</p></div></div>
+    </div>
+  </div>`
+};
+let navStage=document.getElementById('navStage');
+function renderNav(t){navStage.innerHTML=navStages[t]||navStages.tabs;}
+renderNav('tabs');
+document.querySelectorAll('#navTab .tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('#navTab .tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');renderNav(t.dataset.navtab);
+}));
+function utab(btn,idx){let tabs=btn.parentElement;tabs.querySelectorAll('.utab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  let panels=tabs.parentElement.querySelectorAll('.panel');panels.forEach(p=>p.classList.remove('on'));panels[idx].classList.add('on');}
+function dd(btn,n){document.querySelectorAll('.dropdown').forEach(d=>d.classList.remove('open'));document.getElementById('dd'+n).classList.toggle('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('.dropdown'))document.querySelectorAll('.dropdown').forEach(d=>d.classList.remove('open'));});
+function acc(head){let it=head.parentElement;let open=it.classList.contains('open');
+  it.parentElement.querySelectorAll('.acc-item').forEach(i=>i.classList.remove('open'));if(!open)it.classList.add('open');}
+
+/* ============ Data stage ============ */
+const dataStages={
+  table:`<div class="list" style="border:none;border-radius:0">
+    <table>
+      <thead><tr><th>Проект</th><th>Статус</th><th>Владелец</th><th>Прогресс</th><th style="text-align:right">Бюджет</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--ink);font-weight:600">Редизайн сайта</td><td><span class="badge badge-green"><i class="bdot"></i>Active</span></td><td>Александр</td><td><div class="progress" style="width:100px"><div style="width:75%;background:#1a7f37"></div></div></td><td style="text-align:right;color:var(--ink);font-weight:600">$8 400</td></tr>
+        <tr><td style="color:var(--ink);font-weight:600">Мобильное приложение</td><td><span class="badge badge-amber"><i class="bdot"></i>Review</span></td><td>Мария</td><td><div class="progress" style="width:100px"><div style="width:45%"></div></div></td><td style="text-align:right;color:var(--ink);font-weight:600">$12 000</td></tr>
+        <tr><td style="color:var(--ink);font-weight:600">UI Kit v2</td><td><span class="badge badge-ink">Done</span></td><td>Тимур</td><td><div class="progress" style="width:100px"><div style="width:100%"></div></div></td><td style="text-align:right;color:var(--ink);font-weight:600">$5 200</td></tr>
+        <tr><td style="color:var(--ink);font-weight:600">Брендинг</td><td><span class="badge badge-red"><i class="bdot"></i>Blocked</span></td><td>Света</td><td><div class="progress" style="width:100px"><div style="width:20%"></div></div></td><td style="text-align:right;color:var(--ink);font-weight:600">$3 000</td></tr>
+      </tbody>
+    </table>
+  </div>`,
+  stats:`<div class="stage-col">
+    <div class="stage-grid">
+      <div class="stat"><span class="st-label">Выручка</span><span class="st-value">$24 590</span><span class="st-delta">▲ 12.4%</span><svg class="st-spark" width="180" height="36" viewBox="0 0 180 36" fill="none"><path d="M0 30 L20 26 L40 28 L60 18 L80 22 L100 12 L120 16 L140 6 L160 10 L180 2" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/><path d="M0 30 L20 26 L40 28 L60 18 L80 22 L100 12 L120 16 L140 6 L160 10 L180 2 V36 H0 Z" fill="#0a0a0a" opacity=".06"/></svg></div>
+      <div class="stat"><span class="st-label">Пользователи</span><span class="st-value">48 210</span><span class="st-delta">▲ 8.1%</span><svg class="st-spark" width="180" height="36" viewBox="0 0 180 36" fill="none"><path d="M0 34 L20 30 L40 32 L60 24 L80 26 L100 18 L120 20 L140 10 L160 14 L180 4" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/><path d="M0 34 L20 30 L40 32 L60 24 L80 26 L100 18 L120 20 L140 10 L160 14 L180 4 V36 H0 Z" fill="#0a0a0a" opacity=".06"/></svg></div>
+      <div class="stat"><span class="st-label">Конверсия</span><span class="st-value">3.42%</span><span class="st-delta down">▼ 0.7%</span><svg class="st-spark" width="180" height="36" viewBox="0 0 180 36" fill="none"><path d="M0 6 L20 10 L40 8 L60 14 L80 12 L100 20 L120 18 L140 26 L160 24 L180 32" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/><path d="M0 6 L20 10 L40 8 L60 14 L80 12 L100 20 L120 18 L140 26 L160 24 L180 32 V36 H0 Z" fill="#c2410c" opacity=".06"/></svg></div>
+    </div>
+    <div class="stage-label">List rows</div>
+    <div class="list">
+      <div class="list-row"><span class="li">📄</span><div class="t"><b>Дизайн-система.pdf</b><small>2.4 MB · сегодня</small></div><button class="btn btn-ghost btn-sm">${ic(ICONS.download,15)}</button></div>
+      <div class="list-row"><span class="li">🖼</span><div class="t"><b>hero-final.png</b><small>1.1 MB · вчера</small></div><button class="btn btn-ghost btn-sm">${ic(ICONS.download,15)}</button></div>
+      <div class="list-row"><span class="li">🎨</span><div class="t"><b>palette.fig</b><small>840 KB · вчера</small></div><button class="btn btn-ghost btn-sm">${ic(ICONS.download,15)}</button></div>
+    </div>
+  </div>`,
+  loading:`<div class="stage-col">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px">
+      <div class="card" style="padding:18px"><div class="skeleton" style="height:44px;width:44px;border-radius:12px"></div><div style="height:12px;margin-top:14px" class="skeleton"></div><div style="height:12px;margin-top:8px;width:60%" class="skeleton"></div></div>
+      <div class="card" style="padding:18px"><div class="skeleton" style="height:44px;width:44px;border-radius:12px"></div><div style="height:12px;margin-top:14px" class="skeleton"></div><div style="height:12px;margin-top:8px;width:75%" class="skeleton"></div></div>
+      <div class="card" style="padding:18px"><div class="skeleton" style="height:44px;width:44px;border-radius:12px"></div><div style="height:12px;margin-top:14px" class="skeleton"></div><div style="height:12px;margin-top:8px;width:55%" class="skeleton"></div></div>
+      <div class="card" style="padding:18px"><div class="skeleton" style="height:44px;width:44px;border-radius:12px"></div><div style="height:12px;margin-top:14px" class="skeleton"></div><div style="height:12px;margin-top:8px;width:68%" class="skeleton"></div></div>
+    </div>
+    <div class="stage-variant" style="gap:24px;margin-top:8px">
+      <div class="spin"></div>
+      <div class="dots"><i></i><i></i><i></i></div>
+      <button class="btn btn-primary btn-round btn-sm" onclick="this.innerHTML='<span class=btn-loader><i></i><i></i><i></i></span> Обновление…'">Обновить</button>
+    </div>
+  </div>`
+};
+let dataStage=document.getElementById('dataStage');
+function renderData(t){dataStage.innerHTML=dataStages[t]||dataStages.table;initDataAnim();}
+renderData('table');
+document.querySelectorAll('#dataTab .tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('#dataTab .tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');renderData(t.dataset.datatab);
+}));
+
+/* ============ Modal / Sheet / Toast ============ */
+function openModal(){document.getElementById('modalOverlay').classList.add('open');}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');}
+function openSheet(){document.getElementById('sheetOverlay').classList.add('open');}
+function closeSheet(){document.getElementById('sheetOverlay').classList.remove('open');}
+function toggleDrawer(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('scrim').classList.toggle('open',open);}
+const toastMsgs={success:['Успешно выполнено','Изменения сохранены'],error:['Что-то пошло не так','Проверьте данные и попробуйте снова'],info:['Новая версия','Доступно обновление UI Kit v2.1'],plain:['Простое уведомление','Без иконки, только текст.']};
+function showToast(type){
+  let wrap=document.getElementById('toastWrap');let icons={success:'✓',error:'✕',info:'ℹ'};
+  let t=document.createElement('div');t.className='toast'+(type==='plain'?' alt':'');
+  let ic=type==='plain'?'':'<div class="ticon">'+(icons[type]||'ℹ')+'</div>';
+  t.innerHTML=ic+'<p>'+toastMsgs[type][0]+'<small>'+toastMsgs[type][1]+'</small></p>';
+  wrap.appendChild(t);
+  setTimeout(()=>{t.style.transition='opacity .4s, transform .4s';t.style.opacity='0';t.style.transform='translateY(16px)';setTimeout(()=>t.remove(),400);},3200);
+}
+
+/* ============ Nav scroll state ============ */
+const nav=document.getElementById('nav');window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>10);},{passive:true});
+function scrollTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+/* sidebar active */
+const secIds=['colors','typography','buttons','inputs','cards','badges','navigation','avatars','data','feedback','progress','3d','icons'];
+const sideLinks=document.querySelectorAll('.sidebar a');const botLinks=document.querySelectorAll('.bottomnav a');
+const navLinks=document.querySelectorAll('#navlinks a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secIds.forEach(id=>{let el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<window.innerHeight*0.4)cur=id;});
+  sideLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+  botLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+  navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+
+/* ============ Reveal on scroll ============ */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ============ Magnetic buttons ============ */
+document.querySelectorAll('.mag').forEach(btn=>{
+  let strength=(+btn.dataset.strength)||22;
+  btn.addEventListener('mousemove',e=>{let r=btn.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/(r.width/2)*strength;let y=(e.clientY-r.top-r.height/2)/(r.height/2)*strength;btn.style.transform='translate('+x+'px,'+y+'px)';});
+  btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
+});
+
+/* ============ Card 3D tilt ============ */
+function initTilt(){
+  document.querySelectorAll('.card-tilt').forEach(card=>{
+    card.addEventListener('mousemove',e=>{let r=card.getBoundingClientRect();let px=(e.clientX-r.left)/r.width-.5;let py=(e.clientY-r.top)/r.height-.5;card.style.transform='rotateY('+(px*14)+'deg) rotateX('+(-py*14)+'deg)';});
+    card.addEventListener('mouseleave',()=>{card.style.transform='rotateY(0) rotateX(0)';});
+  });
+}
+
+/* ============ Glow cards ============ */
+document.querySelectorAll('.card-3d[data-glow]').forEach(card=>{
+  let cv=card.querySelector('.glow-canvas');let ctx=cv.getContext('2d');let W,H,rad=150;
+  function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;}
+  size();window.addEventListener('resize',size);
+  let mx=W/2,my=H/2;
+  card.addEventListener('mousemove',e=>{let r=card.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
+  card.addEventListener('mouseleave',()=>{mx=W/2;my=H/2;});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    let g=ctx.createRadialGradient(mx,my,0,mx,my,rad);
+    g.addColorStop(0,'rgba(0,0,0,.16)');g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    requestAnimationFrame(draw);
+  }
+  draw();
+});
+
+/* ============ Progress animations ============ */
+function initDataAnim(){
+  requestAnimationFrame(()=>{
+    document.querySelectorAll('.progress[data-bar]>div').forEach(el=>{
+      let w=el.style.width;el.style.width='0';requestAnimationFrame(()=>{requestAnimationFrame(()=>{el.style.transition='width 1.2s var(--ease)';el.style.width=w;});});
+    });
+  });
+  let ring=document.querySelector('.ring[data-ring]');
+  if(ring){let val=ring.querySelector('.val'),sp=ring.querySelector('span');let t=0;
+    let iv=setInterval(()=>{t+=1;if(t>100){clearInterval(iv);return;}val.style.strokeDashoffset=151-(151*t/100);sp.textContent=t+'%';},15);
+  }
+}
+
+/* ============ HERO CANVAS ============ */
+const hc=document.getElementById('heroCanvas');const hctx=hc.getContext('2d');let W2,H2,pr;
+function sizeHero(){W2=hc.width=hc.offsetWidth*devicePixelRatio;H2=hc.height=hc.offsetHeight*devicePixelRatio;pr=devicePixelRatio;hc.getContext('2d').setTransform(pr,0,0,pr,0,0);}
+sizeHero();window.addEventListener('resize',sizeHero);
+let pts=[];
+for(let i=0;i<70;i++){pts.push({x:Math.random(),y:Math.random(),z:Math.random()*.6+.2,r:Math.random()*1.6+.4,dx:(Math.random()-.5)*.0003,dy:(Math.random()-.5)*.0003});}
+function heroAnim(){
+  hctx.clearRect(0,0,hc.offsetWidth,hc.offsetHeight);
+  for(let p of pts){
+    p.x+=p.dx;p.y+=p.dy;
+    if(p.x<0||p.x>1)p.dx*=-1;if(p.y<0||p.y>1)p.dy*=-1;
+    let a=p.z;
+    hctx.beginPath();hctx.arc(p.x*hc.offsetWidth,p.y*hc.offsetHeight,p.r,0,Math.PI*2);
+    hctx.fillStyle='rgba(10,10,10,'+(a*.5)+')';hctx.fill();
+  }
+  requestAnimationFrame(heroAnim);
+}
+heroAnim();
+
+/* ============ SHAPE CANVAS (3D wireframe) ============ */
+const sc=document.getElementById('shapeCanvas');const sctx=sc.getContext('2d');let SW,SH;
+function sizeShape(){SW=sc.width=220;SH=sc.height=220;}
+sizeShape();
+let rX=0.6,rY=0.3,rotZ=0,tx=0,ty=0,targetX=0,targetY=0;
+let vertices=[];let edges=[];
+const R=72,N=14;
+for(let i=0;i<=N;i++){for(let j=0;j<N;j++){
+  let theta=(j/N)*Math.PI*2;let phi=(i/N)*Math.PI;
+  let x=R*Math.sin(phi)*Math.cos(theta),y=R*Math.cos(phi),z=R*Math.sin(phi)*Math.sin(theta);
+  vertices.push([x,y,z]);
+}}
+for(let i=0;i<=N;i++){for(let j=0;j<N;j++){
+  let a=i*(N)+j,b=i*(N)+((j+1)%N),c=((i+1)%(N+1))*(N)+j;
+  edges.push([a,b]);edges.push([a,c]);
+}}
+sc.addEventListener('mousemove',e=>{let r=sc.getBoundingClientRect();targetX=((e.clientX-r.left)/r.width-.5)*2;targetY=((e.clientY-r.top)/r.height-.5)*2;});
+sc.addEventListener('mouseleave',()=>{targetX=0;targetY=0;});
+function rot(v,m){return [m[0][0]*v[0]+m[0][1]*v[1]+m[0][2]*v[2],m[1][0]*v[0]+m[1][1]*v[1]+m[1][2]*v[2],m[2][0]*v[0]+m[2][1]*v[1]+m[2][2]*v[2]];}
+function drawShape(){
+  sctx.clearRect(0,0,SW,SH);
+  tx+=(targetX-tx)*.08;ty+=(targetY-ty)*.08;
+  rX+=0.008;rY+=0.006;
+  let cx=SW/2,cy=SH/2;
+  let mRx=[[1,0,0],[0,Math.cos(rX),-Math.sin(rX)],[0,Math.sin(rX),Math.cos(rX)]];
+  let mRy=[[Math.cos(rY),0,Math.sin(rY)],[0,1,0],[-Math.sin(rY),0,Math.cos(rY)]];
+  let mTz=[[1,0,tx],[0,1,ty],[0,0,1]];
+  let proj=[];
+  for(let v of vertices){
+    let v1=rot(v,mRy);let v2=rot(v1,mRx);let v3=rot(v2,mTz);
+    let f=3.2/(3.2+v3[2]*0.01+1);
+    proj.push([cx+v3[0]*f,cy+v3[1]*f,v3[2]]);
+  }
+  for(let [a,b] of edges){
+    let p1=proj[a],p2=proj[b];let depth=(p1[2]+p2[2])/2;
+    let alpha=Math.max(.05,Math.min(.7,.55-depth/100));
+    sctx.strokeStyle='rgba(10,10,10,'+alpha+')';sctx.lineWidth=1;
+    sctx.beginPath();sctx.moveTo(p1[0],p1[1]);sctx.lineTo(p2[0],p2[1]);sctx.stroke();
+  }
+  requestAnimationFrame(drawShape);
+}
+drawShape();
+
+/* ============ Seg initial (control) already handled in renderIn ============ */
+
+/* init reveal for already-visible */
+requestAnimationFrame(()=>document.querySelectorAll('.reveal').forEach(el=>{let r=el.getBoundingClientRect();if(r.top<window.innerHeight)el.classList.add('vis');}));
+</script>
+</body>
+</html>
